@@ -1,0 +1,606 @@
+/* ========================================
+   CSS Variables - Dark Mode Only
+   ======================================== */
+:root {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-card: #252525;
+    --text-primary: #f8f9fa;
+    --text-secondary: #adb5bd;
+    --text-muted: #6c757d;
+    --border-color: #404040;
+    --primary-color: #4dabf7;
+    --primary-hover: #339af0;
+    --secondary-color: #868e96;
+    --secondary-hover: #adb5bd;
+    --danger-color: #fa5252;
+    --danger-hover: #f03e3e;
+    --success-color: #51cf66;
+    --info-color: #3bc9db;
+    --warning-color: #ffd43b;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-hover: rgba(0, 0, 0, 0.4);
+    --transition-speed: 0.3s;
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+    box-shadow: 0 2px 4px var(--shadow);
+    transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+.header .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header__title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Tooltips */
+[title] {
+    position: relative;
+}
+
+[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 4px 12px var(--shadow-hover);
+    margin-bottom: 8px;
+    pointer-events: none;
+    animation: tooltipFadeIn 0.2s ease;
+}
+
+[title]:hover::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--border-color);
+    margin-bottom: 2px;
+    z-index: 1000;
+    pointer-events: none;
+    animation: tooltipFadeIn 0.2s ease;
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Button tooltips */
+.btn[title]:hover::after {
+    white-space: normal;
+    max-width: 200px;
+    text-align: center;
+}
+
+/* File input label tooltip positioning */
+.file-input__label[title]:hover::after {
+    bottom: auto;
+    top: 100%;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.file-input__label[title]:hover::before {
+    bottom: auto;
+    top: 100%;
+    border-top-color: transparent;
+    border-bottom-color: var(--border-color);
+    margin-top: 2px;
+    margin-bottom: 0;
+}
+
+/* ========================================
+   Main Content
+   ======================================== */
+.main {
+    flex: 1;
+    padding: 40px 0;
+}
+
+/* Progress Indicator */
+.progress {
+    margin-bottom: 30px;
+}
+
+.progress__steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.progress__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.progress__step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    color: var(--text-muted);
+    border: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: all var(--transition-speed) ease;
+    margin-bottom: 8px;
+}
+
+.progress__step--active .progress__step-number {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.progress__step--completed .progress__step-number {
+    background-color: var(--success-color);
+    color: white;
+    border-color: var(--success-color);
+}
+
+.progress__step-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-align: center;
+    transition: color var(--transition-speed) ease;
+}
+
+.progress__step--active .progress__step-label {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.progress__bar {
+    height: 4px;
+    background-color: var(--bg-secondary);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.progress__bar-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    transition: width var(--transition-speed) ease;
+    width: 33.33%;
+}
+
+/* Feedback Area */
+.feedback {
+    margin-bottom: 30px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedback__message {
+    padding: 16px 20px;
+    border-radius: 8px;
+    border-left: 4px solid;
+    background-color: var(--bg-card);
+    box-shadow: 0 2px 4px var(--shadow);
+    transition: all var(--transition-speed) ease;
+}
+
+.feedback__message--info {
+    border-left-color: var(--info-color);
+    background-color: var(--bg-card);
+}
+
+.feedback__message--success {
+    border-left-color: var(--success-color);
+    background-color: var(--bg-card);
+}
+
+.feedback__message--warning {
+    border-left-color: var(--warning-color);
+    background-color: var(--bg-card);
+}
+
+.feedback__message--error {
+    border-left-color: var(--danger-color);
+    background-color: var(--bg-card);
+}
+
+/* Steps */
+.step {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.step--active {
+    display: block;
+}
+
+/* Card */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: all var(--transition-speed) ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px var(--shadow-hover);
+}
+
+.card--success {
+    border-left: 4px solid var(--success-color);
+}
+
+.card__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.card__description {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* File Input */
+.file-input-wrapper {
+    margin-bottom: 24px;
+}
+
+.file-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.file-input__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background-color: var(--bg-secondary);
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.file-input__label:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.file-input__icon {
+    font-size: 1.25rem;
+}
+
+.file-input__help {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    min-height: 20px;
+}
+
+.file-preview {
+    margin-top: 20px;
+    padding: 16px;
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    display: none;
+}
+
+.file-preview--visible {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.file-preview__info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-preview__icon {
+    font-size: 2rem;
+}
+
+.file-preview__details {
+    flex: 1;
+}
+
+.file-preview__name {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.file-preview__meta {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Review Section */
+.review-section {
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.review-item__label {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.review-item__value {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Success Icon */
+.success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--success-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin: 0 auto 24px;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow);
+}
+
+.btn--primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn--primary:not(:disabled):hover {
+    background-color: var(--primary-hover);
+}
+
+.btn--secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn--secondary:hover {
+    background-color: var(--secondary-hover);
+}
+
+.btn--danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn--danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    padding: 20px 0;
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .header__title {
+        font-size: 1.5rem;
+    }
+
+    .main {
+        padding: 20px 0;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .progress__step-label {
+        font-size: 0.75rem;
+    }
+
+    .progress__step-number {
+        width: 35px;
+        height: 35px;
+        font-size: 0.875rem;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .review-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .review-item__value {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card__title {
+        font-size: 1.25rem;
+    }
+
+    .progress__steps {
+        gap: 8px;
+    }
+
+    .progress__step-number {
+        width: 30px;
+        height: 30px;
+        font-size: 0.75rem;
+    }
+
+    .progress__step-label {
+        font-size: 0.65rem;
+    }
+}

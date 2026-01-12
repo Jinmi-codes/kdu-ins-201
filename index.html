@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HCI Course Project - Multi-step file upload interface with explain-as-you-go feedback">
+    <title>KDU-INS 201 Project</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dark-mode">
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <h1 class="header__title">KDU-INS 201 (File Upload)</h1>
+        </div>
+    </header>
+
+    <!-- Main content area -->
+    <main class="main" role="main">
+        <div class="container">
+            <!-- Progress indicator -->
+            <div class="progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3" aria-label="Upload progress">
+                <div class="progress__steps">
+                    <div class="progress__step progress__step--active" data-step="1">
+                        <div class="progress__step-number">1</div>
+                        <div class="progress__step-label">Select File</div>
+                    </div>
+                    <div class="progress__step" data-step="2">
+                        <div class="progress__step-number">2</div>
+                        <div class="progress__step-label">Review</div>
+                    </div>
+                    <div class="progress__step" data-step="3">
+                        <div class="progress__step-number">3</div>
+                        <div class="progress__step-label">Confirm</div>
+                    </div>
+                </div>
+                <div class="progress__bar">
+                    <div class="progress__bar-fill" id="progressBar"></div>
+                </div>
+            </div>
+
+            <!-- Feedback message area -->
+            <div class="feedback" id="feedbackArea" role="status" aria-live="polite" aria-atomic="true">
+                <div class="feedback__message feedback__message--info" id="feedbackMessage">
+                    👋 Welcome! Start by selecting a file to upload. We'll guide you through each step.
+                </div>
+            </div>
+
+            <!-- Step 1: File Selection -->
+            <section class="step step--active" id="step1" data-step="1">
+                <div class="card">
+                    <h2 class="card__title">Step 1: Select Your File</h2>
+                    <p class="card__description">
+                        Choose a file from your device. We accept common document and image formats 
+                        (PDF, DOCX, JPG, PNG, etc.). The file size should be under 10MB.
+                    </p>
+                    <div class="file-input-wrapper">
+                        <input 
+                            type="file" 
+                            id="fileInput" 
+                            class="file-input" 
+                            aria-label="Select file to upload"
+                            aria-describedby="fileInputHelp"
+                        >
+                        <label for="fileInput" class="file-input__label" title="Click to browse and select a file from your device (PDF, DOCX, JPG, PNG, etc. - max 10MB)">
+                            <span class="file-input__icon">📁</span>
+                            <span class="file-input__text">Choose File</span>
+                        </label>
+                        <div id="fileInputHelp" class="file-input__help" aria-live="polite"></div>
+                    </div>
+                    <div class="file-preview" id="filePreview"></div>
+                    <button 
+                        class="btn btn--primary" 
+                        id="nextToStep2" 
+                        disabled
+                        aria-label="Continue to review step"
+                        title="Review your selected file details before submitting"
+                    >
+                        Continue to Review →
+                    </button>
+                </div>
+            </section>
+
+            <!-- Step 2: Review File -->
+            <section class="step" id="step2" data-step="2">
+                <div class="card">
+                    <h2 class="card__title">Step 2: Review Your File</h2>
+                    <p class="card__description">
+                        Please review the file information below. When you're ready, click "Confirm Submission" 
+                        to proceed. You can still go back to select a different file.
+                    </p>
+                    <div class="review-section" id="reviewSection">
+                        <div class="review-item">
+                            <span class="review-item__label">File Name:</span>
+                            <span class="review-item__value" id="reviewFileName">—</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-item__label">File Type:</span>
+                            <span class="review-item__value" id="reviewFileType">—</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-item__label">File Size:</span>
+                            <span class="review-item__value" id="reviewFileSize">—</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-item__label">Last Modified:</span>
+                            <span class="review-item__value" id="reviewFileDate">—</span>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button 
+                            class="btn btn--secondary" 
+                            id="backToStep1"
+                            aria-label="Go back to file selection"
+                            title="Return to file selection to choose a different file"
+                        >
+                            ← Back
+                        </button>
+                        <button 
+                            class="btn btn--primary" 
+                            id="confirmSubmission"
+                            aria-label="Confirm and submit file"
+                            title="Submit your file for processing"
+                        >
+                            Confirm Submission →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Confirmation -->
+            <section class="step" id="step3" data-step="3">
+                <div class="card card--success">
+                    <div class="success-icon">✓</div>
+                    <h2 class="card__title">Step 3: Success!</h2>
+                    <p class="card__description">
+                        Your file has been successfully submitted! You can undo this action if needed, 
+                        or start over with a new file.
+                    </p>
+                    <div class="review-section" id="confirmationSection">
+                        <div class="review-item">
+                            <span class="review-item__label">Submitted File:</span>
+                            <span class="review-item__value" id="confirmFileName">—</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-item__label">Submission Time:</span>
+                            <span class="review-item__value" id="confirmTime">—</span>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button 
+                            class="btn btn--danger" 
+                            id="undoSubmission"
+                            aria-label="Undo submission"
+                            title="Cancel the submission and return to review step"
+                        >
+                            ↶ Undo
+                        </button>
+                        <button 
+                            class="btn btn--primary" 
+                            id="startOver"
+                            aria-label="Start over with new file"
+                            title="Clear everything and start fresh with a new file"
+                        >
+                            Start Over
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>KDU-INS 201 Group Project - Demonstrating Usability, Learnability, and User-Centered Design</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
